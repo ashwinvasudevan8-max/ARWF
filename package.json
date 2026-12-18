@@ -1,0 +1,24 @@
+{
+  "name": "arwf",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "ARWF — a visual simulation tool built on Elements, Attributes, Modifiers and Displays.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @arwf/web",
+    "docs": "npm run dev -w @arwf/docs",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "check": "npm run lint && npm run typecheck && npm run test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.15",
+    "typescript": "^7.0.2"
+  }
+}

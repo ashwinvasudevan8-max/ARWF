@@ -1,0 +1,227 @@
+{
+  "arwf": "0.4",
+  "id": "moving-body",
+  "name": "Moving body",
+  "description": "Distance, time and velocity, wired so any one can be worked out from the other two. Leave one empty.",
+  "nodes": [
+    {
+      "id": "body",
+      "type": "section",
+      "name": "Moving Body",
+      "position": {
+        "x": -40,
+        "y": -40
+      },
+      "size": {
+        "width": 712,
+        "height": 610
+      }
+    },
+    {
+      "id": "distance",
+      "type": "element",
+      "name": "Distance",
+      "parent": "body",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "attributes": [
+        {
+          "id": "value",
+          "name": "Distance",
+          "value": 120,
+          "unit": "km"
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "type": "element",
+      "name": "Time",
+      "parent": "body",
+      "position": {
+        "x": 0,
+        "y": 190
+      },
+      "attributes": [
+        {
+          "id": "value",
+          "name": "Time",
+          "value": 1.5,
+          "unit": "h"
+        }
+      ]
+    },
+    {
+      "id": "velocity",
+      "type": "element",
+      "name": "Velocity",
+      "parent": "body",
+      "position": {
+        "x": 0,
+        "y": 380
+      },
+      "attributes": [
+        {
+          "id": "value",
+          "name": "Velocity",
+          "value": null,
+          "unit": "km/h"
+        }
+      ]
+    },
+    {
+      "id": "velocity-rule",
+      "type": "modifier",
+      "kind": "divide",
+      "parent": "body",
+      "position": {
+        "x": 400,
+        "y": 0
+      }
+    },
+    {
+      "id": "time-rule",
+      "type": "modifier",
+      "kind": "divide",
+      "parent": "body",
+      "position": {
+        "x": 400,
+        "y": 190
+      }
+    },
+    {
+      "id": "distance-rule",
+      "type": "modifier",
+      "kind": "multiply",
+      "parent": "body",
+      "position": {
+        "x": 400,
+        "y": 380
+      }
+    },
+    {
+      "id": "velocity-readout",
+      "type": "display",
+      "kind": "value",
+      "name": "Velocity",
+      "position": {
+        "x": 760,
+        "y": 200
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "v-n",
+      "from": {
+        "node": "distance",
+        "port": "value"
+      },
+      "to": {
+        "node": "velocity-rule",
+        "port": "n"
+      }
+    },
+    {
+      "id": "v-d",
+      "from": {
+        "node": "time",
+        "port": "value"
+      },
+      "to": {
+        "node": "velocity-rule",
+        "port": "d"
+      }
+    },
+    {
+      "id": "v-out",
+      "from": {
+        "node": "velocity-rule",
+        "port": "result"
+      },
+      "to": {
+        "node": "velocity",
+        "port": "value"
+      }
+    },
+    {
+      "id": "t-n",
+      "from": {
+        "node": "distance",
+        "port": "value"
+      },
+      "to": {
+        "node": "time-rule",
+        "port": "n"
+      }
+    },
+    {
+      "id": "t-d",
+      "from": {
+        "node": "velocity",
+        "port": "value"
+      },
+      "to": {
+        "node": "time-rule",
+        "port": "d"
+      }
+    },
+    {
+      "id": "t-out",
+      "from": {
+        "node": "time-rule",
+        "port": "result"
+      },
+      "to": {
+        "node": "time",
+        "port": "value"
+      }
+    },
+    {
+      "id": "d-a",
+      "from": {
+        "node": "velocity",
+        "port": "value"
+      },
+      "to": {
+        "node": "distance-rule",
+        "port": "a"
+      }
+    },
+    {
+      "id": "d-b",
+      "from": {
+        "node": "time",
+        "port": "value"
+      },
+      "to": {
+        "node": "distance-rule",
+        "port": "b"
+      }
+    },
+    {
+      "id": "d-out",
+      "from": {
+        "node": "distance-rule",
+        "port": "result"
+      },
+      "to": {
+        "node": "distance",
+        "port": "value"
+      }
+    },
+    {
+      "id": "show",
+      "from": {
+        "node": "velocity",
+        "port": "value"
+      },
+      "to": {
+        "node": "velocity-readout",
+        "port": "value"
+      }
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "arwf": "0.4",
+  "id": "falling-body",
+  "name": "Falling body",
+  "description": "A falling object: velocity = g × time, fall distance = velocity × time ÷ 2. The Function is on the left; an Instance with its own time (3 s) is on the right.",
+  "nodes": [
+    {
+      "id": "falling",
+      "type": "section",
+      "name": "Falling body",
+      "function": true,
+      "position": {
+        "x": -40,
+        "y": -60
+      },
+      "size": {
+        "width": 1000,
+        "height": 640
+      }
+    },
+    {
+      "id": "g",
+      "type": "constant",
+      "name": "g",
+      "value": 9.81,
+      "unit": "m/s²",
+      "parent": "falling",
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "time",
+      "type": "element",
+      "name": "Time",
+      "parent": "falling",
+      "position": {
+        "x": 0,
+        "y": 200
+      },
+      "attributes": [
+        {
+          "id": "value",
+          "name": "Time",
+          "value": null,
+          "unit": "s",
+          "hint": 2
+        }
+      ]
+    },
+    {
+      "id": "speed-rule",
+      "type": "modifier",
+      "kind": "multiply",
+      "name": "Multiplier 1",
+      "parent": "falling",
+      "position": {
+        "x": 340,
+        "y": 60
+      }
+    },
+    {
+      "id": "velocity",
+      "type": "element",
+      "name": "Velocity",
+      "parent": "falling",
+      "position": {
+        "x": 680,
+        "y": 20
+      },
+      "attributes": [
+        {
+          "id": "value",
+          "name": "Velocity",
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "vt-rule",
+      "type": "modifier",
+      "kind": "multiply",
+      "name": "Multiplier 2",
+      "parent": "falling",
+      "position": {
+        "x": 340,
+        "y": 260
+      }
+    },
+    {
+      "id": "two",
+      "type": "constant",
+      "name": "Two",
+      "value": 2,
+      "parent": "falling",
+      "position": {
+        "x": 0,
+        "y": 400
+      }
+    },
+    {
+      "id": "half-rule",
+      "type": "modifier",
+      "kind": "divide",
+      "name": "Divider 1",
+      "parent": "falling",
+      "position": {
+        "x": 340,
+        "y": 440
+      }
+    },
+    {
+      "id": "fall",
+      "type": "element",
+      "name": "Fall distance",
+      "parent": "falling",
+      "position": {
+        "x": 680,
+        "y": 380
+      },
+      "attributes": [
+        {
+          "id": "value",
+          "name": "Fall distance",
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "drop-3s",
+      "type": "instance",
+      "of": "falling",
+      "name": "Falling body 1",
+      "position": {
+        "x": 1200,
+        "y": -60
+      },
+      "collapsed": true,
+      "values": {
+        "time.value": 3
+      }
+    },
+    {
+      "id": "drop-readout",
+      "type": "display",
+      "kind": "value",
+      "name": "Fall in 3 s",
+      "position": {
+        "x": 2320,
+        "y": 0
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "l1",
+      "from": {
+        "node": "g",
+        "port": "value"
+      },
+      "to": {
+        "node": "speed-rule",
+        "port": "a"
+      }
+    },
+    {
+      "id": "l2",
+      "from": {
+        "node": "time",
+        "port": "value"
+      },
+      "to": {
+        "node": "speed-rule",
+        "port": "b"
+      }
+    },
+    {
+      "id": "l3",
+      "from": {
+        "node": "speed-rule",
+        "port": "result"
+      },
+      "to": {
+        "node": "velocity",
+        "port": "value"
+      }
+    },
+    {
+      "id": "l4",
+      "from": {
+        "node": "velocity",
+        "port": "value"
+      },
+      "to": {
+        "node": "vt-rule",
+        "port": "a"
+      }
+    },
+    {
+      "id": "l5",
+      "from": {
+        "node": "time",
+        "port": "value"
+      },
+      "to": {
+        "node": "vt-rule",
+        "port": "b"
+      }
+    },
+    {
+      "id": "l6",
+      "from": {
+        "node": "vt-rule",
+        "port": "result"
+      },
+      "to": {
+        "node": "half-rule",
+        "port": "n"
+      }
+    },
+    {
+      "id": "l7",
+      "from": {
+        "node": "two",
+        "port": "value"
+      },
+      "to": {
+        "node": "half-rule",
+        "port": "d"
+      }
+    },
+    {
+      "id": "l8",
+      "from": {
+        "node": "half-rule",
+        "port": "result"
+      },
+      "to": {
+        "node": "fall",
+        "port": "value"
+      }
+    },
+    {
+      "id": "l9",
+      "from": {
+        "node": "drop-3s",
+        "port": "fall/value"
+      },
+      "to": {
+        "node": "drop-readout",
+        "port": "value"
+      }
+    }
+  ]
+}

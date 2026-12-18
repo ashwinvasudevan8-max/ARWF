@@ -1,0 +1,113 @@
+{
+  "arwf": "0.4",
+  "id": "speed-time-distance",
+  "name": "Speed, time and distance",
+  "description": "Speed = distance ÷ time. A car covers 120 km in 1.5 h.",
+  "nodes": [
+    {
+      "id": "trip",
+      "type": "element",
+      "name": "Trip",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "attributes": [
+        {
+          "id": "distance",
+          "name": "Distance",
+          "value": 120,
+          "unit": "km"
+        },
+        {
+          "id": "time",
+          "name": "Time",
+          "value": 1.5,
+          "unit": "h"
+        }
+      ]
+    },
+    {
+      "id": "divide",
+      "type": "modifier",
+      "kind": "divide",
+      "position": {
+        "x": 360,
+        "y": 30
+      }
+    },
+    {
+      "id": "car",
+      "type": "element",
+      "name": "Car",
+      "position": {
+        "x": 600,
+        "y": 20
+      },
+      "attributes": [
+        {
+          "id": "speed",
+          "name": "Speed",
+          "value": null,
+          "unit": "km/h"
+        }
+      ]
+    },
+    {
+      "id": "speed-readout",
+      "type": "display",
+      "kind": "value",
+      "name": "Speed",
+      "position": {
+        "x": 940,
+        "y": 40
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "l1",
+      "from": {
+        "node": "trip",
+        "port": "distance"
+      },
+      "to": {
+        "node": "divide",
+        "port": "n"
+      }
+    },
+    {
+      "id": "l2",
+      "from": {
+        "node": "trip",
+        "port": "time"
+      },
+      "to": {
+        "node": "divide",
+        "port": "d"
+      }
+    },
+    {
+      "id": "l3",
+      "from": {
+        "node": "divide",
+        "port": "result"
+      },
+      "to": {
+        "node": "car",
+        "port": "speed"
+      }
+    },
+    {
+      "id": "l4",
+      "from": {
+        "node": "car",
+        "port": "speed"
+      },
+      "to": {
+        "node": "speed-readout",
+        "port": "value"
+      }
+    }
+  ]
+}
